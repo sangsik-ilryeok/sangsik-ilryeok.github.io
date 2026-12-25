@@ -1,5 +1,5 @@
 /* 한 번 열면 인터넷이 끊겨도 열리게 해 둔다. 새 판이 올라오면 다음에 열 때 바뀐다. */
-var V = "si-7628703e", FILES = ["./", "q.js?v=7628703e", "sign.woff2", "text.woff2", "pen.woff2", "manifest.webmanifest", "icon-192.png"];
+var V = "si-d7b04925", FILES = ["./", "q.js?v=d7b04925", "sign.woff2", "text.woff2", "pen.woff2", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return k.indexOf("si-") === 0 && k !== V ? caches.delete(k) : null; })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {
