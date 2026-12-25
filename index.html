@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>상식일력 · 하루 한 장, 상식 다섯 문제</title>
+<meta name="description" content="달력 한 장을 뜯으면 오늘의 상식 다섯 문제가 나와요. 맞춤법, 속담, 역사, 지리, 추억까지. 가입 없이 바로 풀어요.">
+<meta name="theme-color" content="#C9D8D2">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://sangsik-ilryeok.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="상식일력">
+<meta property="og:title" content="상식일력 · 하루 한 장, 상식 다섯 문제">
+<meta property="og:description" content="달력 한 장을 뜯으면 오늘의 상식 다섯 문제가 나와요. 가입 없이 바로 풀어요.">
+<meta property="og:url" content="https://sangsik-ilryeok.github.io/">
+<meta property="og:image" content="https://sangsik-ilryeok.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="상식일력">
+<link rel="preload" href="sign.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="text.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"SI Sign";src:url(sign.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"SI Text";src:url(text.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"SI Pen";src:url(pen.woff2) format("woff2");font-display:swap}
+:root{--wall:#C9D8D2;--wall-deep:#A9BFB6;--paper:#FEFEFC;--ink:#14402F;--text:#191D1B;--soft:#565F5A;--line:#C5CCC8;--pen:#D01F1A;--stamp:#2A4B9B;color-scheme:light}
+.d0{--ink:#B7141B;--pen:#1C4FA6;--stamp:#B7141B}.d6{--ink:#0D4A9C}   /* 빨간 날은 적청 색연필의 파란 쪽으로 채점한다 */
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{font-size:18px;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}
+html.big{font-size:21px}
+body{background:var(--wall);color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;min-height:100vh;min-height:100dvh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
+h1,h2,h3{font-weight:inherit;font-size:inherit}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:0 14px calc(14px + env(safe-area-inset-bottom,0px));position:relative;overflow-x:clip}
+.bind{height:44px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 16px;margin:12px 0 0;position:relative;z-index:3;flex:none}
+.bind h1{font:400 1.2rem/1 "SI Sign",sans-serif;letter-spacing:.02em}
+.bind button{min-height:44px;min-width:48px;padding:0 10px;font:400 1rem/1 "SI Sign",sans-serif;color:#fff}
+.bind .back::before{content:"";display:inline-block;width:.55em;height:.55em;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(45deg);margin-right:.45em;vertical-align:.05em}
+.page{background:var(--paper);flex:1;display:flex;flex-direction:column;position:relative;box-shadow:0 1px 0 var(--wall-deep),0 5px 0 -1px #EDEFEC,0 6px 0 -1px var(--wall-deep),0 10px 0 -2px #E4E8E5,0 11px 0 -2px var(--wall-deep)}
+.stage{position:relative;flex:1;display:flex;flex-direction:column;margin-bottom:14px}
+.cal{padding:.7rem 1rem 1rem;text-align:center;color:var(--ink)}
+.cal .top{display:flex;justify-content:space-between;font:800 1rem/1.4 "SI Text",serif;border-bottom:2px solid var(--ink);padding-bottom:.35rem}
+.cal .mon{font:400 1.75rem/1 "SI Sign",sans-serif;margin-top:clamp(.5rem,2vh,1.2rem)}
+.cal .num{font:400 clamp(8.2rem,min(34vh,80vw),17rem)/.8 "SI Sign",sans-serif;letter-spacing:-.045em;margin:.06em 0 .1em -.045em;flex:1;display:flex;align-items:center;justify-content:center;min-height:.78em}
+.cal .dow{background:var(--ink);color:#fff;font:400 1.6rem/1 "SI Sign",sans-serif;padding:.4rem 0 .42rem;letter-spacing:.35em;text-indent:.35em}
+.cal .sub{display:flex;border-bottom:2px solid var(--ink);font:800 1rem/1.35 "SI Text",serif}
+.cal .sub span{flex:1;padding:.42rem .2rem}
+.cal .sub span+span{border-left:1px solid var(--ink)}
+.cal .say{color:var(--text);font-size:1.02rem;padding:.8rem 0 .75rem}
+.cal .say b{font-weight:700}
+.go{display:block;width:100%;min-height:3.5rem;background:var(--ink);color:#fff;text-align:center;font:400 1.45rem/1.15 "SI Sign",sans-serif;padding:.7rem 1rem;border-radius:4px}
+.go:active{transform:translateY(2px)}
+.go.line{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);font-size:1.2rem;min-height:3.1rem}
+.row{display:flex;gap:.6rem}.row>*{flex:1}
+.stack{display:grid;gap:.6rem}
+.week{display:flex;border:1px solid var(--line);margin:0 0 .8rem}
+.week div{flex:1;text-align:center;font-size:.84rem;color:var(--soft);padding:.25rem 0 .2rem;position:relative}
+.week div+div{border-left:1px solid var(--line)}
+.week b{display:block;font:400 1.25rem/1.35 "SI Sign",sans-serif;color:var(--text)}
+.week .t{background:#EEF2EF}
+.week svg{position:absolute;inset:0;margin:auto;width:2.5rem;height:2.5rem;bottom:-.7rem}
+.quiz{padding:.9rem 1rem 0}
+a{color:inherit}
+.marks{display:flex;align-items:center;gap:.5rem;border-bottom:2px solid var(--ink);padding-bottom:.55rem;font:800 1rem/1 "SI Text",serif;color:var(--ink)}
+.marks i{font-style:normal;width:1.7rem;height:1.7rem;display:grid;place-items:center;position:relative;color:var(--soft);font:400 1.1rem/1 "SI Sign",sans-serif}
+.marks i.now{background:var(--ink);color:#fff}
+.marks i svg{position:absolute;width:2.1rem;height:2.1rem;left:-.2rem;top:-.2rem}
+.marks .cat{margin-left:auto;white-space:nowrap}
+.ask{position:relative;padding:1rem 0 .9rem 2.5rem}
+.ask .n{position:absolute;left:0;top:.94rem;font:800 1.6rem/1.35 "SI Text",serif;width:1.9rem;text-align:center}
+.ask .n svg{position:absolute;width:3.7rem;height:3.7rem;left:-.95rem;top:-.8rem;pointer-events:none}
+.ask h2{font:800 1.42rem/1.42 "SI Text",serif;letter-spacing:-.01em}
+.ask .s{font:800 1.5rem/1.5 "SI Text",serif;margin-top:.35rem;letter-spacing:-.01em}
+.ask .s u{text-decoration:none;display:inline-block;min-width:3.4em;border-bottom:3px solid var(--ink);text-align:center;color:var(--ink);line-height:1.12}
+.ask h2.small{font-family:inherit;font-weight:600;font-size:1.05rem;line-height:1.5;padding-top:.28rem;color:var(--soft)}
+.opts{list-style:none;padding:0;border-top:1px solid var(--line)}
+.opts button{width:100%;min-height:3.35rem;display:flex;align-items:center;gap:.7rem;padding:.55rem .3rem;border-bottom:1px solid var(--line);font-size:1.22rem;font-weight:600;line-height:1.35;position:relative}
+.opts button:active{background:#EEF2EF}
+.opts .c{flex:none;width:1.75rem;height:1.75rem;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:400 1.1rem/1 "SI Sign",sans-serif;color:var(--ink)}
+.opts button[disabled]{cursor:default;color:var(--soft)}
+.opts .yes[disabled]{color:var(--text);font-weight:800}
+.opts .yes .c{background:var(--ink);color:#fff}
+.opts .yes::after,.opts .no::after{font:400 1rem/1 "SI Sign",sans-serif;margin-left:auto;padding:.32rem .5rem;flex:none}
+.opts .yes::after{content:"정답";background:var(--ink);color:#fff}
+.opts .no::after{content:"내가 고른 답";color:var(--pen)}
+.opts .no>span+span{text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2px}
+.why{padding:.85rem 0 .3rem}
+.why b{font-size:1.18rem;font-weight:800}
+.why strong{display:block;font:400 1.4rem/1.25 "SI Sign",sans-serif;color:var(--pen)}
+.why p{font-size:1.12rem;margin-top:.25rem}
+.why small{display:block;font-size:.84rem;color:var(--soft);margin-top:.35rem}
+.why small a{color:inherit}
+.foot{position:sticky;bottom:0;background:var(--paper);padding:.7rem 0 .9rem;margin-top:auto}
+.pen path{fill:none;stroke:var(--pen);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.pen.draw path{animation:draw .38s cubic-bezier(.3,.1,.3,1) both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.res{padding:.9rem 1rem 1rem}
+.res .day{font:800 1rem/1.4 "SI Text",serif;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:.4rem}
+.res .top2{display:flex;align-items:center;justify-content:space-between;padding:.4rem .2rem .3rem;min-height:9rem}
+.score{position:relative;font:400 7.4rem/.86 "SI Pen",cursive;color:var(--pen);transform:rotate(-4deg);padding:0 .1em .16em .06em}
+.score span{font-size:.42em}
+.score svg{position:absolute;left:0;bottom:-.02em;width:100%;height:.2em}
+.stamp{flex:none;width:7.4rem;height:7.4rem;transform:rotate(9deg);color:var(--stamp)}
+.stamp.hit{animation:hit .22s .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes hit{from{transform:rotate(9deg) scale(1.7);visibility:hidden}1%{visibility:visible}to{transform:rotate(9deg) scale(1);visibility:visible}}
+.list{list-style:none;padding:0;border-top:1px solid var(--line);margin:.2rem 0 .9rem}
+.list li{border-bottom:1px solid var(--line)}
+.list summary{list-style:none;display:flex;gap:.55rem;align-items:center;padding:.5rem .1rem;min-height:3rem;cursor:pointer;font-size:1.05rem;line-height:1.35}
+.list summary::-webkit-details-marker{display:none}
+.list summary::after{content:"";margin:0 .35rem 0 auto;flex:none;width:.5rem;height:.5rem;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.list details[open] summary::after{transform:rotate(225deg)}
+.list .m{flex:none;width:2rem;height:2rem}
+.list p{padding:0 .3rem .8rem 2.6rem;font-size:1.05rem}
+.list p b{font-weight:800}
+.streak{font-size:1.05rem;margin-bottom:.5rem}
+.streak b{font:400 1.35rem/1 "SI Sign",sans-serif;color:var(--ink)}
+.plain{padding:1rem}
+.plain h2{font:400 1.6rem/1.25 "SI Sign",sans-serif;color:var(--ink)}
+.plain h3{font:400 1.2rem/1.3 "SI Sign",sans-serif;color:var(--ink);margin:1.1rem 0 .2rem}
+.plain p{font-size:1.05rem;margin-top:.35rem}
+.days{list-style:none;padding:0;margin-top:.8rem;border-top:2px solid var(--ink)}
+.days button{display:flex;width:100%;align-items:center;gap:.8rem;min-height:3.6rem;border-bottom:1px solid var(--line);padding:.35rem .2rem;font-size:1.1rem}
+.days .num2{font:400 2rem/1 "SI Sign",sans-serif;width:2.7rem;text-align:center;color:var(--ink)}
+.days em{margin-left:auto;font:400 1.6rem/1 "SI Pen",cursive;color:var(--pen)}
+.days em.none{font:400 1.05rem/1 "SI Sign",sans-serif;color:var(--soft)}
+.stub{height:14px;background:#D9E0DC;position:relative;z-index:2;margin-bottom:-14px;flex:none}
+.stub+.stage>.page{padding-top:1.35rem}
+.fall{position:absolute;inset:0;z-index:5;pointer-events:none;transform-origin:4% 0;animation:fall .78s cubic-bezier(.5,0,.85,.45) both;will-change:transform}
+@keyframes fall{0%{transform:none}22%{transform:rotate(5deg) translateY(6px)}100%{transform:rotate(26deg) translate(-12%,135vh)}}
+
+.toast{position:fixed;left:50%;bottom:calc(6.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:#fff;padding:.8rem 1.1rem;font-size:1.05rem;border-radius:4px;z-index:20;width:max-content;max-width:calc(100vw - 40px)}
+.ad{margin:.9rem 0 0;min-height:0}
+.more{display:flex;justify-content:center;gap:1.4rem;padding:.75rem 0 0;color:var(--ink)}
+.more button{min-height:44px;font:400 1.08rem/1 "SI Sign",sans-serif;text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
+@media (max-height:700px){.cal .say{padding:.5rem 0 .55rem}.cal .mon{margin-top:.45rem;font-size:1.5rem}.cal .dow{font-size:1.4rem}.more{padding-top:.3rem}}
+@media (prefers-reduced-motion:reduce){.fall{display:none}.pen.draw path,.stamp.hit{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"><noscript>이 달력은 자바스크립트를 켜야 열려요.</noscript></div>
+<script src="q.js?v=83605e7c"></script>
+<script>(function () {
+  "use strict";
+  var K = "sangsik-illyeok", mem = null, prompt = null;
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var alone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  var NAMES = { s: "표준국어대사전", v: "표준국어대사전", u: "우리말샘", e: "한국민족문화대백과사전", w: "위키백과" };
+  function url(r) {
+    var t = r[0], k = encodeURIComponent(r.slice(2));
+    return t === "v" ? "https://kdict.korean.go.kr/standard/search/searchView.do?searchKeywordTo=3&wordNo=" + k : t === "s" ? "https://kdict.korean.go.kr/standard/search/searchResult.do?searchKeyword=" + k : t === "u" ? "https://opendict.korean.go.kr/search/searchResult?dicType=2&query=" + k : t === "e" ? "https://encykorea.aks.ac.kr/Article/" + k : "https://ko.wikipedia.org/wiki/" + k;
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); prompt = e; });
+  function home() { return location.href.split(/[?#]/)[0].replace(/index\.html$/, ""); }
+  function copy(text, say) {
+    function ok() { say("복사했어요. 카톡 대화방에 붙여 넣으세요."); }
+    function old() { var a = document.createElement("textarea"); a.value = text; a.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(a); a.focus(); a.select(); var r = false; try { r = document.execCommand("copy"); } catch (e) { r = false; } a.remove(); if (r) ok(); else say("이 화면에서는 보낼 수 없어요. 주소를 길게 눌러 복사해 주세요."); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, old); else old();
+  }
+  window.SI_PLATFORM = {
+    nav: false,
+    load: function () { try { mem = localStorage.getItem(K); } catch (e) { mem = null; } return Promise.resolve(mem); },
+    save: function (t) { mem = t; try { localStorage.setItem(K, t); } catch (e) { /* 저장이 막힌 창에서는 이번 한 번만 기억한다 */ } },
+    haptic: function (ok) { if (navigator.vibrate) try { navigator.vibrate(ok ? 18 : [18, 60, 18]); } catch (e) { /* 없는 기기 */ } },
+    source: function (r) { return r ? '<a href="' + url(r) + '" target="_blank" rel="noopener">' + NAMES[r[0]] + "</a>" : ""; },
+    share: function (text, say) {
+      if (navigator.share) navigator.share({ text: text + "\n" + home() }).catch(function (e) { if (e.name !== "AbortError") copy(text + "\n" + home(), say); });
+      else copy(text + "\n" + home(), say);
+    },
+    canInstall: function () { return !alone && (!!prompt || ios); },
+    install: function (say) { if (prompt) { prompt.prompt(); prompt = null; } else say("사파리 아래쪽 공유 단추를 누르고 ‘홈 화면에 추가’를 고르세요."); },
+    ad: function () {},
+    about: function () { return '<h3>글꼴</h3><p>도현체, 나눔명조, 나눔손글씨 펜을 썼어요. 모두 SIL 오픈 폰트 라이선스예요. <a href="licenses.txt">라이선스 보기</a></p>'; }
+  };
+  if ("serviceWorker" in navigator && location.protocol !== "file:") window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+})();
+</script>
+<script>(function () {
+  "use strict";
+  var B = window.SI_BANK, P = window.SI_PLATFORM;
+  var NUM = ["①", "②", "③", "④"], DOW = ["일", "월", "화", "수", "목", "금", "토"], DAY = 864e5;
+  var GAN = "갑을병정무기경신임계", JI = "자축인묘진사오미신유술해";
+  var app = document.getElementById("app");
+  var S = { done: {}, wrong: [], big: 0, cur: null };   // 이 휴대폰 안에만 남는 기록
+  var view = "home", quiz = null, shownDay = null;
+  function now() { return window.SI_NOW ? window.SI_NOW() : Date.now(); }
+  function today() { return Math.floor((now() + 9 * 36e5) / DAY); }              // 1970-01-01(한국)부터 센 날
+  function ymd(n) { var d = new Date(n * DAY); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), w: d.getUTCDay() }; }
+  function key(n) { return new Date(n * DAY).toISOString().slice(0, 10); }
+  function lunar(n) {                                                            // 음력 달 첫날 표에서 찾는다
+    var L = B.lunar, i = 0;
+    while (i < L.length && L[i][0] <= n) i++;
+    if (!i || i === L.length) return null;
+    var r = L[i - 1];
+    return { y: r[1], m: r[2], leap: r[3], d: n - r[0] + 1 };
+  }
+  function holiday(n) { return B.days[n] || null; }                              // [이름, 빨간날인가]
+  function setOf(n) {                                                            // 그날의 다섯 문제
+    var k = B.plan.length, i = ((n - B.epoch) % k + k) % k, a = B.plan[i].slice(), p = B.pins[n];
+    if (p !== undefined && a.indexOf(p) < 0) a[0] = p;
+    return a.map(function (x) { return B.q[x].i; });
+  }
+  function rng(seed) { var t = seed >>> 0; return function () { t = (t + 0x6D2B79F5) >>> 0; var x = Math.imul(t ^ t >>> 15, 1 | t); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+  function shuffle(a, seed) { var r = rng(seed); a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function byId(id) { return B.q[B.index[id]]; }
+  function josa(w, a, b) { var c = w.replace(/[^가-힣0-9A-Za-z]/g, "").slice(-1), k = c.charCodeAt(0); if (k >= 0xAC00 && k <= 0xD7A3) return (k - 0xAC00) % 28 ? a : b; return "013678LMNRlmnr".indexOf(c) >= 0 ? a : b; }
+  function save() { P.save(JSON.stringify(S)); }
+  function keepSmall() { var ks = Object.keys(S.done).sort(); while (ks.length > 400) delete S.done[ks.shift()]; if (S.wrong.length > 200) S.wrong = S.wrong.slice(-200); }
+  function toast(m) { var o = document.querySelector(".toast"); if (o) o.remove(); var t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 4200); }
+  function count(marks) { return marks.split("1").length - 1; }
+  function circle(draw) { return '<svg class="pen' + (draw ? " draw" : "") + '" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M58 14C30 10 12 30 13 52c1 22 18 36 39 35 22-1 36-17 35-38C86 27 70 12 46 15"/></svg>'; }
+  function slash(draw) { return '<svg class="pen' + (draw ? " draw" : "") + '" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M80 14C62 34 42 58 20 86"/></svg>'; }
+  function streak() { var n = today(), c = 0; if (!on(n)) n--; while (on(n)) { c++; n--; } return c; }
+  function on(n) { var d = S.done[key(n)]; return d && d.on; }
+
+  function shell(inner, o) {
+    o = o || {};
+    var top = P.nav ? "" :                                                       // 토스에서는 토스 머리줄을 쓴다
+      '<header class="bind">' + (o.back ? '<button class="back" data-go="home">달력</button>' : "<h1>" + B.name + "</h1>") +
+      '<button data-do="big" aria-pressed="' + !!S.big + '">' + (S.big ? "글자 보통" : "글자 크게") + "</button></header>";
+    var n = o.day == null ? today() : o.day, h = holiday(n), w = ymd(n).w;
+    document.body.className = "d" + (h && h[1] ? 0 : w);
+    app.innerHTML = top + (o.stub ? '<div class="stub"></div>' : "") + '<main class="stage">' + inner + "</main>";
+    if (o.stub) tear(app.querySelector(".stub"));
+    document.documentElement.classList.toggle("big", !!S.big);
+  }
+  function tear(el) {                                                            // 종이가 뜯긴 들쭉날쭉한 끝
+    var r = rng(today()), p = ["0 0", "100% 0"], i;
+    for (i = 40; i >= 0; i--) p.push((i * 2.5) + "% " + Math.round(35 + r() * 65) + "%");
+    el.style.clipPath = "polygon(" + p.join(",") + ")";
+  }
+  function calHTML(n) {
+    var t = ymd(n), l = lunar(n), h = holiday(n), d = S.done[key(n)], y = l ? l.y : t.y;
+    var say = d ? "오늘 장은 벌써 풀었어요. <b>" + (count(d.m) * 20) + "점</b>이에요."
+      : S.cur && S.cur.day === n && S.cur.m ? "풀던 문제가 있어요. 이어서 풀까요?" : "오늘의 다섯 문제가 이 장 뒤에 있어요.";
+    var left = Math.max(0, 5 - (S.cur && S.cur.day === n ? S.cur.m.length : 0));
+    return '<section class="page cal"><div class="top"><span>' + t.y + "년</span><span>" + GAN[(y + 6) % 10] + JI[(y + 8) % 12] + "년</span></div>" +
+      '<p class="mon">' + t.m + '월</p><p class="num" aria-label="' + t.d + '일">' + t.d + "</p>" +
+      '<p class="dow">' + DOW[t.w] + "요일</p>" +
+      '<div class="sub"><span>' + (l ? "음력 " + (l.leap ? "윤" : "") + l.m + "월 " + l.d + "일" : "") + "</span>" + (h ? "<span>" + esc(h[0]) + "</span>" : "") + "</div>" +
+      '<p class="say">' + say + "</p>" +
+      (d ? '<button class="go" data-go="result">채점한 장 보기</button>'
+        : '<button class="go" data-do="start">' + (left < 5 && left ? "남은 " + left + "문제 풀기" : "한 장 뜯고 풀기") + "</button>") +
+      '<div class="more">' + (S.wrong.length ? '<button data-do="review">틀린 문제 ' + S.wrong.length + "개</button>" : "") +
+      '<button data-go="past">지난 장</button><button data-go="about">안내</button></div></section>';
+  }
+  function home() { view = "home"; quiz = null; shownDay = today(); shell(calHTML(shownDay)); window.scrollTo(0, 0); }
+  function start(day, animate) {
+    var ids = setOf(day), m = "";
+    if (S.cur && S.cur.day === day && S.cur.ids.every(function (x) { return byId(x); })) { ids = S.cur.ids; m = S.cur.m; }
+    quiz = { day: day, ids: ids, m: m, kind: "day", seed: day, on: day === today() };
+    S.cur = { day: day, ids: ids, m: m }; save();
+    step(animate);
+  }
+  function review() {
+    var ids = S.wrong.slice(0, 5);
+    if (!ids.length) return home();
+    quiz = { day: today(), ids: ids, m: "", kind: "wrong", seed: now() % 1e9 };
+    step(true);
+  }
+  function step(animate) {
+    view = "quiz";
+    var old = animate && app.querySelector(".page"), i = quiz.m.length, id = quiz.ids[i], q = byId(id);
+    var opts = shuffle(q.o.map(function (_, k) { return k; }), quiz.seed * 31 + B.index[id] * 7 + 1);
+    var html = '<section class="page quiz"><div class="marks" role="img" aria-label="' + quiz.ids.length + "문제 중 " + (i + 1) + '번째">' + quiz.ids.map(function (_, k) {
+      return "<i" + (k === i ? ' class="now"' : "") + ">" + (k + 1) + (k < i ? (quiz.m[k] === "1" ? circle() : slash()) : "") + "</i>";
+    }).join("") + '<span class="cat">' + B.cats[q.c] + "</span></div>" +
+      '<div class="ask"><span class="n">' + (i + 1) + ".</span>" +
+      (q.s ? '<h2 class="small">' + esc(q.q) + '</h2><p class="s">' + esc(q.s).replace("___", '<u aria-label="빈칸">&nbsp;</u>') + "</p>" : "<h2>" + esc(q.q) + "</h2>") + "</div>" +
+      '<ol class="opts">' + opts.map(function (k, n) { return '<li><button data-pick="' + k + '"><span class="c">' + (n + 1) + "</span><span>" + esc(q.o[k]) + "</span></button></li>"; }).join("") + "</ol>" +
+      '<div class="why" aria-live="polite"></div><div class="foot" hidden></div></section>';
+    shell(html, { back: true, stub: true, day: quiz.day });
+    window.scrollTo(0, 0);
+    if (old) { old.classList.add("fall"); old.setAttribute("aria-hidden", "true"); app.querySelector(".stage").appendChild(old); setTimeout(function () { old.remove(); }, 800); }
+  }
+  function pick(k) {
+    var i = quiz.m.length, id = quiz.ids[i], q = byId(id), ok = k === 0, last = i === quiz.ids.length - 1;
+    quiz.m += ok ? "1" : "0";
+    var at = S.wrong.indexOf(id);
+    if (ok ? quiz.kind === "wrong" && at >= 0 : at >= 0) S.wrong.splice(at, 1);    // 또 틀리면 맨 뒤로 보낸다
+    if (!ok) S.wrong.push(id);
+    if (quiz.kind === "day") { S.cur.m = quiz.m; if (last) finish(); }
+    keepSmall(); save(); P.haptic(ok);
+    app.querySelectorAll("[data-pick]").forEach(function (b) {
+      var n = +b.dataset.pick; b.disabled = true;
+      if (n === 0) b.classList.add("yes"); else if (n === k) b.classList.add("no");
+    });
+    app.querySelector(".ask .n").insertAdjacentHTML("beforeend", ok ? circle(true) : slash(true));
+    var src = P.source(q.r);
+    app.querySelector(".why").innerHTML = "<strong>" + (ok ? "맞았어요!" : "아쉬워요.") + "</strong><p>" + (ok ? "" : "<b>정답은 ‘" + esc(q.o[0]) + "’" + josa(q.o[0], "이에요.", "예요.") + "</b><br>") + esc(q.e) + "</p>" + (src ? "<small>근거: " + src + "</small>" : "");
+    var f = app.querySelector(".foot"); f.hidden = false;
+    f.innerHTML = '<button class="go" data-do="next">' + (last ? "채점한 장 보기" : "다음 문제") + "</button>";
+    var y = app.querySelector(".why").getBoundingClientRect(), fh = f.getBoundingClientRect().height;
+    if (y.bottom + fh > window.innerHeight) window.scrollBy({ top: Math.min(y.bottom + fh - window.innerHeight + 8, app.querySelector(".ask").getBoundingClientRect().top - 4), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    f.querySelector("button").focus({ preventScroll: true });
+  }
+  function finish() { S.done[key(quiz.day)] = { i: quiz.ids, m: quiz.m, on: quiz.on ? 1 : 0 }; S.cur = null; }
+  function next() { if (quiz.m.length < quiz.ids.length) return step(true); if (quiz.kind === "wrong") return reviewed(); result(quiz.day, true); }
+  function stampSVG(n, hit) {
+    var w = n === 5 ? ["참", "잘했어요"] : n >= 3 ? ["", "잘했어요"] : ["", "애썼어요"], pts = "", i, a, r;
+    for (i = 0; i < 48; i++) { a = i / 48 * Math.PI * 2; r = i % 2 ? 56 : 51.5; pts += (60 + r * Math.cos(a)).toFixed(1) + "," + (60 + r * Math.sin(a)).toFixed(1) + " "; }
+    return '<svg class="stamp' + (hit ? " hit" : "") + '" viewBox="0 0 120 120" role="img" aria-label="' + (w[0] + " " + w[1]).trim() + ' 도장"><polygon points="' + pts + '" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+      '<g fill="currentColor" font-family="SI Sign" text-anchor="middle">' + (w[0] ? '<text x="60" y="52" font-size="31">' + w[0] + '</text><text x="60" y="80" font-size="23">' + w[1] + "</text>" : '<text x="60" y="69" font-size="24">' + w[1] + "</text>") + "</g></svg>";
+  }
+  function listHTML(ids, m) {
+    return '<ol class="list">' + ids.map(function (id, i) {
+      var q = byId(id); if (!q) return "";
+      return "<li><details><summary>" + (m[i] === "1" ? circle() : slash()).replace("class=\"pen", 'class="m pen') + "<span>" + esc(q.s ? q.s.replace("___", "(   )") : q.q) + '</span></summary><p><b>' + esc(q.o[0]) + "</b><br>" + esc(q.e) + "</p></details></li>";
+    }).join("") + "</ol>";
+  }
+  function weekHTML() {
+    var n = today(), i, h = "";
+    for (i = 6; i >= 0; i--) { var t = ymd(n - i); h += '<div class="' + (i ? "" : "t") + '">' + DOW[t.w] + "<b>" + t.d + "</b>" + (on(n - i) ? circle() : "") + "</div>"; }
+    return '<div class="week" role="img" aria-label="최근 이레 동안 푼 날">' + h + "</div>";
+  }
+  function result(day, fresh) {
+    view = "result";
+    var d = S.done[key(day)]; if (!d) return home();
+    var t = ymd(day), n = count(d.m), k = streak(), isT = day === today();
+    shell('<section class="page res"><p class="day">' + t.m + "월 " + t.d + "일 " + DOW[t.w] + "요일</p>" +
+      '<div class="top2"><p class="score" aria-label="' + n * 20 + '점">' + n * 20 + '<svg class="pen' + (fresh ? " draw" : "") + '" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 8C70 3 130 4 194 7"/><path pathLength="1" d="M14 19C80 13 130 15 188 17"/></svg></p>' + stampSVG(n, fresh) + "</div>" +
+      (isT ? '<p class="streak">' + (k > 1 ? "<b>" + k + "일째</b> 이어서 풀고 있어요." : "오늘부터 하루 한 장씩 모아 보세요.") + "</p>" + weekHTML() : "") +
+      '<div class="stack"><button class="go" data-do="share" data-day="' + day + '">카톡으로 보내기</button>' +
+      (S.wrong.length ? '<button class="go line" data-do="review">틀린 문제 다시 풀기 (' + S.wrong.length + ")</button>" : "") + "</div>" +
+      '<h2 class="streak" style="margin:1.1rem 0 .4rem">눌러서 풀이를 다시 보세요.</h2>' + listHTML(d.i, d.m) +
+      '<div class="ad" data-ad></div>' +
+      '<div class="stack"><button class="go line" data-go="past">지난 장 풀어 보기</button>' + (P.canInstall() ? '<button class="go line" data-do="install">휴대폰 바탕화면에 놓기</button>' : "") + "</div></section>", { back: true, stub: true, day: day });
+    window.scrollTo(0, 0); P.ad(app.querySelector("[data-ad]"), "result");
+    if (depth()) history.replaceState({ v: "result", a: day, d: depth() }, "");
+  }
+  function reviewed() {
+    view = "reviewed";
+    var n = count(quiz.m), t = quiz.ids.length;
+    shell('<section class="page res"><p class="day">틀린 문제 다시 풀기</p><div class="top2"><p class="score">' + n + "/" + t + "</p>" + stampSVG(n === t ? 5 : n * 2 >= t ? 3 : 1, true) + "</div>" +
+      '<p class="streak">' + (S.wrong.length ? "아직 <b>" + S.wrong.length + "개</b> 남았어요." : "틀린 문제를 모두 풀었어요.") + '</p><div class="stack">' +
+      (S.wrong.length ? '<button class="go" data-do="review">이어서 풀기</button>' : "") + '<button class="go line" data-go="home">달력으로</button></div></section>', { back: true, stub: true });
+    window.scrollTo(0, 0);
+  }
+  function past() {
+    view = "past";
+    var n = today(), h = "", i;
+    for (i = 1; i <= 14; i++) { var t = ymd(n - i), d = S.done[key(n - i)], hd = holiday(n - i); h += '<li class="d' + (hd && hd[1] ? 0 : t.w) + '"><button data-past="' + (n - i) + '"><span class="num2">' + t.d + "</span><span>" + t.m + "월 " + DOW[t.w] + "요일</span>" + (d ? "<em>" + count(d.m) * 20 + "점</em>" : '<em class="none">풀기</em>') + "</button></li>"; }
+    shell('<section class="page plain"><h2>지난 장</h2><p>못 푼 날을 골라 풀어 보세요.</p><ul class="days">' + h + "</ul></section>", { back: true });
+    window.scrollTo(0, 0);
+  }
+  function about() {
+    view = "about";
+    shell('<section class="page plain"><h2>' + B.name + "</h2><p>하루에 한 장, 상식 다섯 문제를 푸는 달력이에요. 한국 시각으로 밤 12시가 지나면 새 장으로 바뀌어요.</p>" +
+      "<h3>내 기록</h3><p>이름도 전화번호도 묻지 않아요. 점수와 틀린 문제는 이 휴대폰 안에만 남아요. " + (P.nav ? "" : "인터넷이 끊겨도 한 번 열어 둔 뒤에는 풀 수 있어요. ") + "상금이나 추첨은 없어요.</p>" +
+      "<h3>문제</h3><p>모두 " + B.q.length.toLocaleString("ko-KR") + "문제예요. AI의 도움을 받아 만들었고, 표준국어대사전과 우리말샘, 한국민족문화대백과사전, 위키백과에서 답을 확인한 것만 실었어요.</p>" + P.about() +
+      '<div style="height:1.2rem"></div><button class="go line" data-do="big">' + (S.big ? "글자 보통으로" : "글자 크게") + "</button></section>", { back: true });
+    window.scrollTo(0, 0);
+  }
+
+  function share(day) {
+    var d = S.done[key(day)], t = ymd(day);
+    var text = B.name + " " + t.m + "월 " + t.d + "일\n" + d.m.split("").map(function (x) { return x === "1" ? "⭕" : "❌"; }).join("") + " " + count(d.m) * 20 + "점\n오늘 다섯 문제, 같이 풀어 봐요.";
+    P.share(text, toast);
+  }
+  function depth() { return history.state && history.state.d || 0; }
+  function push(v, a) { history.pushState({ v: v, a: a, d: depth() + 1 }, ""); }
+  function go(v, a) { push(v, a); show(v, a); }
+  function show(v, a) { ({ home: home, past: past, about: about, result: function () { result(a == null ? today() : a); }, review: review })[v](); }
+  app.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || b.disabled) return;
+    var D = b.dataset;
+    if (D.pick != null) return pick(+D.pick);
+    if (D.past != null) { var n = +D.past; if (S.done[key(n)]) return go("result", n); push("quiz"); return start(n, true); }
+    if (D.go === "home") { if (depth()) return history.go(-depth()); return home(); }
+    if (D.go) return go(D.go);
+    if (D.do === "start") { push("quiz"); return start(today(), true); }
+    if (D.do === "review") { push("quiz"); return review(); }
+    if (D.do === "next") return next();
+    if (D.do === "share") return share(+D.day);
+    if (D.do === "install") return P.install(toast);
+    if (D.do === "big") { S.big = S.big ? 0 : 1; save(); document.documentElement.classList.toggle("big", !!S.big); b.textContent = S.big ? "글자 보통" : "글자 크게"; b.setAttribute("aria-pressed", !!S.big); }
+  });
+  window.addEventListener("popstate", function () {
+    var s = history.state;
+    if (!s || !s.v) home(); else if (s.v === "quiz") history.back(); else show(s.v, s.a);    // 풀다가 만 화면으로는 되돌아가지 않는다
+  });
+  function tick() { if (view === "home" && shownDay !== null && today() !== shownDay) home(); }   // 밤 12시가 지나면 새 장
+  setInterval(tick, 15000); document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); }); window.addEventListener("focus", tick); window.addEventListener("pageshow", tick);
+
+  P.load().then(function (t) {
+    try { var o = JSON.parse(t); if (o && o.done) { S.done = o.done; S.wrong = (o.wrong || []).filter(byId); S.big = o.big || 0; S.cur = o.cur || null; } } catch (e) { /* 처음 여는 휴대폰 */ }
+    if (depth()) history.replaceState({ d: 0 }, "");
+    home();
+  });
+})();
+</script>
+</body>
+</html>
